@@ -1,0 +1,16 @@
+{
+  "description": "Run shellcheck + regex check on the proposed Bash command before execution; block ERROR-severity findings",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/bash_guard.py"
+          }
+        ],
+        "matcher": "Bash"
+      }
+    ]
+  }
+}

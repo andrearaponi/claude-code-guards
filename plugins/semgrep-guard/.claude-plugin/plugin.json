@@ -1,0 +1,7 @@
+{
+  "name": "semgrep-guard",
+  "description": "AST-based security guard: runs semgrep against the proposed file content before Edit/Write/MultiEdit and blocks on ERROR-severity findings",
+  "version": "0.1.0",
+  "category": "security",
+  "strict": false
+}

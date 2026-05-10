@@ -1,0 +1,16 @@
+{
+  "description": "Run semgrep on the proposed file contents before write; block ERROR-severity findings",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/semgrep_guard.py"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit"
+      }
+    ]
+  }
+}

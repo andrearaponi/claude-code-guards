@@ -1,0 +1,7 @@
+{
+  "name": "bash-guard",
+  "description": "Pre-execution guard for Bash tool calls: shellcheck + regex layer for high-confidence dangerous patterns (curl|sh, rm -rf /, force-push to main, etc.)",
+  "version": "0.1.0",
+  "category": "security",
+  "strict": false
+}

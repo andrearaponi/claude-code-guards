@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-code-guards",
+  "description": "Deterministic security guards for Claude Code — semgrep-guard (AST scanning on file edits) and bash-guard (shellcheck + curated regex on Bash commands). Both run as PreToolUse hooks with three-tier severity (block / soft-warn via additionalContext / silent).",
+  "owner": {
+    "name": "Andrea Raponi",
+    "email": "duerighedicodice@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "semgrep-guard",
+      "description": "PreToolUse hook that runs semgrep against the post-edit file content before Edit/Write/MultiEdit. ERROR-severity findings hard-block the tool call; WARNING-severity findings below threshold are surfaced as additionalContext (the model decides whether to proceed). Requires semgrep CLI plus a directory of rules (e.g. github.com/semgrep/semgrep-rules cloned to ~/.semgrep-rules).",
+      "author": { "name": "Andrea Raponi" },
+      "category": "security",
+      "source": "./plugins/semgrep-guard",
+      "homepage": "https://github.com/andrearaponi/claude-code-guards/tree/main/plugins/semgrep-guard"
+    },
+    {
+      "name": "bash-guard",
+      "description": "PreToolUse hook for the Bash tool. Combines shellcheck with a curated regex layer covering high-confidence dangerous patterns (curl|sh, rm -rf /, force-push to main, chmod 777, etc.). The regex layer always blocks; shellcheck findings follow the configured severity threshold.",
+      "author": { "name": "Andrea Raponi" },
+      "category": "security",
+      "source": "./plugins/bash-guard",
+      "homepage": "https://github.com/andrearaponi/claude-code-guards/tree/main/plugins/bash-guard"
+    }
+  ]
+}
