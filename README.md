@@ -22,7 +22,7 @@ Per-session deduplication: each `(target, source, rule_id, snippet_hash)` surfac
 ## Install
 
 ```bash
-/plugin marketplace add github:andrearaponi/claude-code-guards
+/plugin marketplace add andrearaponi/claude-code-guards
 /plugin install semgrep-guard@claude-code-guards
 /plugin install bash-guard@claude-code-guards
 ```
